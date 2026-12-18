@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waqt"
+version = "0.1.0"
+description = "Resolve Urdu and Roman Urdu date/time expressions (kal, parson, saadhe 5 baje, asr ke baad, 15 Ramzan) to ISO 8601, with tense-aware kal = yesterday/tomorrow disambiguation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Hassaan" }]
+keywords = ["urdu", "roman-urdu", "nlp", "date-parsing", "temporal-expressions", "pakistan"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Urdu",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+bench = ["dateparser>=1.2"]
+
+[project.scripts]
+waqt = "waqt.cli:main"
+
+[tool.setuptools]
+packages = ["waqt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
